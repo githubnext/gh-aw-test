@@ -20,9 +20,11 @@ safe-outputs:
   submit-pull-request-review:
     commit-id: ${{ inputs.commit_id }}
     allowed-events: [COMMENT]
+    target: "*"
     max: 1
     samples:
-      - body: Review pinned to the requested commit.
+      - pull_request_number: "${{ inputs.pull_request_number }}"
+        body: Review pinned to the requested commit.
         event: COMMENT
 ---
 
