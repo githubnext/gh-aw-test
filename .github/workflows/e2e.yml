@@ -441,53 +441,6 @@ jobs:
         with:
           path: artifacts
 
-      - name: Restore workflow history cache
-        uses: actions/cache@v4
-        with:
-          path: workflow-history-report/cache
-          key: workflow-history-${{ github.run_id }}
-          restore-keys: |
-            workflow-history-
-
-      - name: Build historical timing report
-        env:
-          # Keep report reads on the job-scoped installation token so the four
-          # preceding E2E entries cannot exhaust this job's API quota.
-          GH_TOKEN: ${{ github.token }}
-        run: python3 report_workflow_history.py --workers 4 --output workflow-history-report
-
-      - name: Publish historical timing report to main
-        run: |
-          set -euo pipefail
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add workflow-history-report/report.md \
-            workflow-history-report/runs.csv \
-            workflow-history-report/runs.json \
-            workflow-history-report/*.svg
-
-          if git diff --cached --quiet; then
-            echo "Historical timing report is already current"
-            exit 0
-          fi
-
-          git commit -m "chore: refresh historical workflow timing report [skip ci]"
-          git push origin HEAD:main
-
-      - name: Upload historical timing report
-        uses: actions/upload-artifact@v4
-        with:
-          name: workflow-history-report
-          path: |
-            workflow-history-report/report.md
-            workflow-history-report/*.svg
-            workflow-history-report/runs.csv
-            workflow-history-report/runs.json
-
-      - name: Append historical timing summary
-        run: cat workflow-history-report/report.md >> "$GITHUB_STEP_SUMMARY"
-
       - name: Build status report body
         env:
           MATRIX_JSON: ${{ needs.resolve-refs.outputs.matrix }}
@@ -856,6 +809,53 @@ jobs:
               --repo "$GITHUB_REPOSITORY" \
               --reason "not planned"
           done
+
+      - name: Restore workflow history cache
+        uses: actions/cache@v4
+        with:
+          path: workflow-history-report/cache
+          key: workflow-history-${{ github.run_id }}
+          restore-keys: |
+            workflow-history-
+
+      - name: Build historical timing report
+        env:
+          # Keep report reads on the job-scoped installation token so the four
+          # preceding E2E entries cannot exhaust this job's API quota.
+          GH_TOKEN: ${{ github.token }}
+        run: python3 report_workflow_history.py --workers 4 --output workflow-history-report
+
+      - name: Publish historical timing report to main
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add workflow-history-report/report.md \
+            workflow-history-report/runs.csv \
+            workflow-history-report/runs.json \
+            workflow-history-report/*.svg
+
+          if git diff --cached --quiet; then
+            echo "Historical timing report is already current"
+            exit 0
+          fi
+
+          git commit -m "chore: refresh historical workflow timing report [skip ci]"
+          git push origin HEAD:main
+
+      - name: Upload historical timing report
+        uses: actions/upload-artifact@v4
+        with:
+          name: workflow-history-report
+          path: |
+            workflow-history-report/report.md
+            workflow-history-report/*.svg
+            workflow-history-report/runs.csv
+            workflow-history-report/runs.json
+
+      - name: Append historical timing summary
+        run: cat workflow-history-report/report.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Find prior open performance reports
         id: prior-performance

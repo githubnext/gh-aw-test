@@ -397,7 +397,7 @@ def regressions(records: list[dict[str, object]], metric: str) -> list[dict[str,
         if value is None or len(baseline_values) < 5:
             continue
         baseline = statistics.median(baseline_values)
-        if value >= baseline * 1.5 and value - baseline >= 10:
+        if baseline > 0 and value >= baseline * 1.5 and value - baseline >= 10:
             found.append({**record, "metric": metric, "value_seconds": value, "baseline_seconds": baseline, "increase_percent": (value / baseline - 1) * 100})
     return found
 
@@ -564,7 +564,7 @@ def step_regression_episodes(step_series: dict[str, list[tuple[dict[str, object]
             if len(prior_values) < 5:
                 continue
             baseline = statistics.median(prior_values)
-            if duration >= baseline * 1.5 and duration - baseline >= 10:
+            if baseline > 0 and duration >= baseline * 1.5 and duration - baseline >= 10:
                 points.append({
                     **record,
                     "metric": step_name,

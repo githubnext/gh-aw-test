@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Tests for workflow-history timing extraction."""
 
+import datetime as dt
 import unittest
 
-from report_workflow_history import copilot_phase_timings
+from report_workflow_history import copilot_phase_timings, regressions, step_regression_episodes
 
 
 class CopilotPhaseTimingsTests(unittest.TestCase):
@@ -42,6 +43,26 @@ agent\tExecute GitHub Copilot CLI\t2026-09-02T03:20:54Z [copilot-harness] attemp
         }
         self.assertEqual(copilot_phase_timings(log, "2026-09-02T03:20:38Z", "2026-09-02T03:21:25Z"), expected)
         self.assertEqual(copilot_phase_timings(None, "2026-09-02T03:20:38Z", "2026-09-02T03:21:25Z"), expected)
+
+
+class RegressionBaselineTests(unittest.TestCase):
+    def test_overall_regressions_skip_zero_baselines(self):
+        records = [{"mode": "samples", "agent_job_seconds": duration} for duration in [0, 0, 0, 0, 0, 20]]
+        self.assertEqual(regressions(records, "agent_job_seconds"), [])
+
+    def test_overall_regressions_keep_positive_baselines(self):
+        records = [{"mode": "samples", "agent_job_seconds": duration} for duration in [10, 10, 10, 10, 10, 20]]
+        self.assertEqual(regressions(records, "agent_job_seconds")[0]["increase_percent"], 100)
+
+    def test_step_regressions_skip_zero_baselines(self):
+        record = {"mode": "samples"}
+        series = {"step": [(record, duration) for duration in [0, 0, 0, 0, 0, 20]]}
+        self.assertEqual(step_regression_episodes(series), [])
+
+    def test_step_regressions_keep_positive_baselines(self):
+        record = {"mode": "samples", "gh_aw_committed_at": dt.datetime.now(dt.timezone.utc).isoformat()}
+        series = {"step": [(record, duration) for duration in [10, 10, 10, 10, 10, 20]]}
+        self.assertEqual(step_regression_episodes(series)[0]["increase_percent"], 100)
 
 
 if __name__ == "__main__":
