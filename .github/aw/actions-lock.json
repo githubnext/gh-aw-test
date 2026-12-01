@@ -34,6 +34,11 @@
       "repo": "github/gh-aw-actions/setup",
       "version": "v1.4.1",
       "sha": "367d4dc4e89caf85422092845006e4a4a660d926"
+    },
+    "github/gh-aw/actions/setup@30a4a64a140c09899bfe8f34111a12d8eb8a3b48": {
+      "repo": "github/gh-aw/actions/setup",
+      "version": "30a4a64a140c09899bfe8f34111a12d8eb8a3b48",
+      "sha": "30a4a64a140c09899bfe8f34111a12d8eb8a3b48"
     }
   }
 }
