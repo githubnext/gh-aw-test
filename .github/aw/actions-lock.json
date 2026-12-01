@@ -25,25 +25,15 @@
       "version": "v9.0.0",
       "sha": "3a2844b7e9c422d3c10d287c895573f7108da1b3"
     },
-    "github/gh-aw-actions/setup-cli@v1.4.1": {
+    "github/gh-aw-actions/setup-cli@v1.2.2": {
       "repo": "github/gh-aw-actions/setup-cli",
-      "version": "v1.4.1",
-      "sha": "367d4dc4e89caf85422092845006e4a4a660d926"
+      "version": "v1.2.2",
+      "sha": "53d0749e19424a918acd82b4d140264ce48f2f14"
     },
-    "github/gh-aw-actions/setup@v1.4.1": {
+    "github/gh-aw-actions/setup@v1.2.2": {
       "repo": "github/gh-aw-actions/setup",
-      "version": "v1.4.1",
-      "sha": "367d4dc4e89caf85422092845006e4a4a660d926"
-    },
-    "github/gh-aw/actions/setup@30a4a64a140c09899bfe8f34111a12d8eb8a3b48": {
-      "repo": "github/gh-aw/actions/setup",
-      "version": "30a4a64a140c09899bfe8f34111a12d8eb8a3b48",
-      "sha": "30a4a64a140c09899bfe8f34111a12d8eb8a3b48"
-    },
-    "github/gh-aw/actions/setup@c7347f3316838d77a88c45a9624128d0ff4d2e70": {
-      "repo": "github/gh-aw/actions/setup",
-      "version": "c7347f3316838d77a88c45a9624128d0ff4d2e70",
-      "sha": "c7347f3316838d77a88c45a9624128d0ff4d2e70"
+      "version": "v1.2.2",
+      "sha": "53d0749e19424a918acd82b4d140264ce48f2f14"
     }
   }
 }
