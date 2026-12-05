@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="707" viewBox="0 0 1200 707">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="729" viewBox="0 0 1200 729">
 <rect width="100%" height="100%" fill="white"/>
 <style>text{font-family:ui-monospace,monospace;font-size:13px}.axis{stroke:#57606a;stroke-width:1}.grid{stroke:#d8dee4;stroke-width:1}</style>
 <text x="65" y="30" font-size="20">Major step timing: safe_outputs job (main, using samples)</text>
@@ -24,33 +24,36 @@
 <line class="grid" x1="867.5" y1="75" x2="867.5" y2="465"/>
 <line class="grid" x1="1001.2" y1="75" x2="1001.2" y2="465"/>
 <line class="grid" x1="1135.0" y1="75" x2="1135.0" y2="465"/>
-<polyline points="65.0,406.8 65.7,404.1 67.0,373.6 67.4,390.2 67.4,406.8 69.3,404.1 73.2,409.6 75.9,417.9 91.4,406.8 91.7,412.4 94.8,409.6 101.0,362.5 107.4,417.9 113.6,412.4 119.6,409.6 125.7,384.7 132.2,387.4 138.7,395.8 145.3,401.3 150.7,429.0 157.9,406.8 164.3,370.8 170.6,426.2 176.6,409.6 189.3,426.2 191.4,423.5 196.0,423.5 202.3,415.1 206.7,409.6 214.8,423.5 220.7,395.8 227.4,426.2 234.0,429.0 238.8,417.9 246.4,412.4 249.6,429.0 259.3,429.0 265.8,423.5 272.0,417.9 274.8,417.9 283.6,429.0 291.1,404.1 297.4,409.6 303.7,429.0 308.3,420.7 312.4,409.6 312.6,406.8 316.4,409.6 321.3,404.1 327.7,365.3 333.4,393.0 341.9,362.5 347.5,370.8 354.6,395.8 361.0,379.1 366.2,384.7 367.3,393.0 481.2,395.8 487.7,315.4 494.0,393.0 499.1,412.4 507.0,395.8 513.4,417.9 519.1,404.1 525.8,398.5 538.5,420.7 557.2,332.0 563.8,357.0 576.4,345.9 582.5,193.6 588.9,376.4 594.8,224.0 601.9,340.4 608.2,393.0 614.6,384.7 620.9,376.4 620.9,373.6 626.8,343.1 632.6,224.0 635.0,354.2 639.8,376.4 645.7,337.6 645.7,376.4 652.7,365.3 655.5,390.2 655.5,376.4 671.5,354.2 683.9,406.8 690.5,404.1 695.7,395.8 703.0,406.8 704.1,190.8 715.4,362.5 722.5,390.2 728.8,387.4 734.8,409.6 741.6,398.5 748.0,384.7 752.8,412.4 760.1,420.7 773.3,381.9 779.6,395.8 785.7,393.0 792.0,395.8 798.7,409.6 804.8,365.3 810.7,401.3 817.5,365.3 818.1,110.5 824.0,404.1 830.0,393.0 836.1,395.8 843.0,401.3 849.0,390.2 855.7,368.1 862.1,384.7 868.0,365.3 881.0,404.1 887.5,362.5 893.3,248.9 899.7,251.7 903.8,379.1 912.1,398.5 918.4,401.3 925.4,376.4 931.8,368.1 938.2,398.5 950.3,301.6 955.4,393.0 963.3,370.8 970.0,401.3 976.4,379.1 982.6,379.1 989.0,412.4 995.3,359.7 1001.7,163.1 1013.7,395.8 1020.8,329.3 1027.1,393.0 1033.2,368.1 1038.6,395.8 1045.2,321.0 1052.5,390.2 1058.8,379.1 1084.3,381.9 1090.2,340.4 1103.1,395.8 1109.5,368.1 1116.0,373.6 1121.8,351.4 1128.6,398.5 1135.0,393.0" fill="none" stroke="#0969da" stroke-width="2"><title>Set up job</title></polyline>
-<line x1="893.3" y1="248.9" x2="875.3" y2="226.9" stroke="#0969da" stroke-width="1"/>
-<circle cx="875.3" cy="226.9" r="11" fill="white" stroke="#0969da" stroke-width="2"><title>R1: Set up job, samples, 78.0s</title></circle>
-<text x="875.3" y="230.9" fill="#0969da" font-size="10" font-weight="bold" text-anchor="middle">R1</text>
-<line x1="950.3" y1="301.6" x2="968.3" y2="279.6" stroke="#0969da" stroke-width="1"/>
-<circle cx="968.3" cy="279.6" r="11" fill="white" stroke="#0969da" stroke-width="2"><title>R2: Set up job, samples, 59.0s</title></circle>
-<text x="968.3" y="283.6" fill="#0969da" font-size="10" font-weight="bold" text-anchor="middle">R2</text>
-<line x1="1001.7" y1="163.1" x2="983.7" y2="185.1" stroke="#0969da" stroke-width="1"/>
-<circle cx="983.7" cy="185.1" r="11" fill="white" stroke="#0969da" stroke-width="2"><title>R3: Set up job, samples, 109.0s</title></circle>
-<text x="983.7" y="189.1" fill="#0969da" font-size="10" font-weight="bold" text-anchor="middle">R3</text>
-<line x1="1020.8" y1="329.3" x2="1038.8" y2="351.3" stroke="#0969da" stroke-width="1"/>
-<circle cx="1038.8" cy="351.3" r="11" fill="white" stroke="#0969da" stroke-width="2"><title>R4: Set up job, samples, 49.0s</title></circle>
-<text x="1038.8" y="355.3" fill="#0969da" font-size="10" font-weight="bold" text-anchor="middle">R4</text>
-<line x1="1045.2" y1="321.0" x2="1045.2" y2="291.0" stroke="#0969da" stroke-width="1"/>
-<circle cx="1045.2" cy="291.0" r="11" fill="white" stroke="#0969da" stroke-width="2"><title>R5: Set up job, samples, 52.0s</title></circle>
-<text x="1045.2" y="295.0" fill="#0969da" font-size="10" font-weight="bold" text-anchor="middle">R5</text>
+<polyline points="65.0,406.8 65.7,404.1 67.0,373.6 67.4,390.2 67.4,406.8 69.3,404.1 73.2,409.6 75.8,417.9 91.2,406.8 91.5,412.4 94.6,409.6 100.8,362.5 107.2,417.9 113.3,412.4 119.3,409.6 125.4,384.7 131.8,387.4 138.3,395.8 144.8,401.3 150.2,429.0 157.4,406.8 163.7,370.8 170.0,426.2 176.0,409.6 188.6,426.2 190.7,423.5 195.2,423.5 201.5,415.1 205.9,409.6 213.9,423.5 219.8,395.8 226.5,426.2 233.0,429.0 237.8,417.9 245.4,412.4 248.5,429.0 258.2,429.0 264.6,423.5 270.8,417.9 273.5,417.9 282.3,429.0 289.8,404.1 296.1,409.6 302.3,429.0 306.8,420.7 311.0,409.6 311.2,406.8 314.9,409.6 319.8,404.1 326.2,365.3 331.9,393.0 340.2,362.5 345.9,370.8 352.9,395.8 359.2,379.1 364.4,384.7 365.5,393.0 478.8,395.8 485.2,315.4 491.5,393.0 496.6,412.4 504.4,395.8 510.8,417.9 516.4,404.1 523.1,398.5 535.7,420.7 554.3,332.0 560.9,357.0 573.4,345.9 579.4,193.6 585.9,376.4 591.7,224.0 598.8,340.4 605.0,393.0 611.4,384.7 617.7,376.4 617.7,373.6 623.5,343.1 629.2,224.0 631.7,354.2 636.4,376.4 642.3,337.6 642.3,376.4 649.2,365.3 652.0,390.2 652.0,376.4 667.9,354.2 680.2,406.8 686.9,404.1 692.0,395.8 699.3,406.8 700.4,190.8 711.6,362.5 718.6,390.2 724.9,387.4 730.9,409.6 737.6,398.5 744.0,384.7 748.8,412.4 756.1,420.7 769.1,381.9 775.4,395.8 781.5,393.0 787.7,395.8 794.4,409.6 800.5,365.3 806.3,401.3 813.1,365.3 813.7,110.5 819.6,404.1 825.5,393.0 831.6,395.8 838.5,401.3 844.4,390.2 851.1,368.1 857.4,384.7 863.3,365.3 876.3,404.1 882.7,362.5 888.5,248.9 894.8,251.7 898.9,379.1 907.2,398.5 913.4,401.3 920.4,376.4 926.7,368.1 933.1,398.5 945.2,301.6 950.2,393.0 958.0,370.8 964.7,401.3 971.1,379.1 977.2,379.1 983.6,412.4 989.8,359.7 996.3,163.1 1008.1,395.8 1015.2,329.3 1021.4,393.0 1027.6,368.1 1032.9,395.8 1039.4,321.0 1046.8,390.2 1053.0,379.1 1078.3,381.9 1084.2,340.4 1097.0,395.8 1103.4,368.1 1109.8,373.6 1115.6,351.4 1122.4,398.5 1128.7,393.0 1135.0,309.9" fill="none" stroke="#0969da" stroke-width="2"><title>Set up job</title></polyline>
+<line x1="888.5" y1="248.9" x2="870.5" y2="226.9" stroke="#0969da" stroke-width="1"/>
+<circle cx="870.5" cy="226.9" r="11" fill="white" stroke="#0969da" stroke-width="2"><title>R1: Set up job, samples, 78.0s</title></circle>
+<text x="870.5" y="230.9" fill="#0969da" font-size="10" font-weight="bold" text-anchor="middle">R1</text>
+<line x1="945.2" y1="301.6" x2="963.2" y2="279.6" stroke="#0969da" stroke-width="1"/>
+<circle cx="963.2" cy="279.6" r="11" fill="white" stroke="#0969da" stroke-width="2"><title>R2: Set up job, samples, 59.0s</title></circle>
+<text x="963.2" y="283.6" fill="#0969da" font-size="10" font-weight="bold" text-anchor="middle">R2</text>
+<line x1="996.3" y1="163.1" x2="978.3" y2="185.1" stroke="#0969da" stroke-width="1"/>
+<circle cx="978.3" cy="185.1" r="11" fill="white" stroke="#0969da" stroke-width="2"><title>R3: Set up job, samples, 109.0s</title></circle>
+<text x="978.3" y="189.1" fill="#0969da" font-size="10" font-weight="bold" text-anchor="middle">R3</text>
+<line x1="1015.2" y1="329.3" x2="1033.2" y2="351.3" stroke="#0969da" stroke-width="1"/>
+<circle cx="1033.2" cy="351.3" r="11" fill="white" stroke="#0969da" stroke-width="2"><title>R4: Set up job, samples, 49.0s</title></circle>
+<text x="1033.2" y="355.3" fill="#0969da" font-size="10" font-weight="bold" text-anchor="middle">R4</text>
+<line x1="1039.4" y1="321.0" x2="1039.4" y2="291.0" stroke="#0969da" stroke-width="1"/>
+<circle cx="1039.4" cy="291.0" r="11" fill="white" stroke="#0969da" stroke-width="2"><title>R5: Set up job, samples, 52.0s</title></circle>
+<text x="1039.4" y="295.0" fill="#0969da" font-size="10" font-weight="bold" text-anchor="middle">R5</text>
+<line x1="1135.0" y1="309.9" x2="1124.0" y2="339.9" stroke="#0969da" stroke-width="1"/>
+<circle cx="1124.0" cy="339.9" r="11" fill="white" stroke="#0969da" stroke-width="2"><title>R6: Set up job, samples, 56.0s</title></circle>
+<text x="1124.0" y="343.9" fill="#0969da" font-size="10" font-weight="bold" text-anchor="middle">R6</text>
 <line x1="65" y1="521" x2="100" y2="521" stroke="#0969da" stroke-width="3"/>
 <text x="110" y="525">Set up job</text>
 <text x="65.0" y="490" text-anchor="start">2026-06-18</text>
 <text x="198.8" y="490" text-anchor="middle">2026-07-09</text>
 <text x="332.5" y="490" text-anchor="middle">2026-07-30</text>
-<text x="466.2" y="490" text-anchor="middle">2026-08-20</text>
-<text x="600.0" y="490" text-anchor="middle">2026-09-10</text>
-<text x="733.8" y="490" text-anchor="middle">2026-10-01</text>
-<text x="867.5" y="490" text-anchor="middle">2026-10-22</text>
+<text x="466.2" y="490" text-anchor="middle">2026-08-21</text>
+<text x="600.0" y="490" text-anchor="middle">2026-09-11</text>
+<text x="733.8" y="490" text-anchor="middle">2026-10-02</text>
+<text x="867.5" y="490" text-anchor="middle">2026-10-23</text>
 <text x="1001.2" y="490" text-anchor="middle">2026-11-13</text>
-<text x="1135.0" y="490" text-anchor="end">2026-12-04</text>
+<text x="1135.0" y="490" text-anchor="end">2026-12-05</text>
 <line class="axis" x1="65" y1="465" x2="1135" y2="465"/>
 <text x="65" y="565" font-size="16" font-weight="bold">Regression episodes</text>
 <text x="65" y="593" fill="#0969da" font-weight="bold">R1</text>
@@ -63,4 +66,6 @@
 <text x="99" y="659">2026-11-16  Set up job / samples  +58%</text>
 <text x="65" y="681" fill="#0969da" font-weight="bold">R5</text>
 <text x="99" y="681">2026-11-19  Set up job / samples  +68%</text>
+<text x="65" y="703" fill="#0969da" font-weight="bold">R6</text>
+<text x="99" y="703">2026-12-05  Set up job / samples  +84%</text>
 </svg>
