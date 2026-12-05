@@ -105,7 +105,7 @@ jobs:
       discussions: write # Create or update discussions and comments.
     steps:
       - name: Setup Scripts
-        uses: github/gh-aw/actions/setup@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe # 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw/actions/setup@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91 # bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -128,7 +128,7 @@ jobs:
       issues: write # Create or update issues and comments.
     steps:
       - name: Setup Scripts
-        uses: github/gh-aw/actions/setup@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe # 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw/actions/setup@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91 # bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -151,7 +151,7 @@ jobs:
       pull-requests: write # Create or update pull requests and review comments.
     steps:
       - name: Setup Scripts
-        uses: github/gh-aw/actions/setup@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe # 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw/actions/setup@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91 # bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -176,7 +176,7 @@ jobs:
       issues: write # Create or update issues and comments.
     steps:
       - name: Setup Scripts
-        uses: github/gh-aw/actions/setup@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe # 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw/actions/setup@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91 # bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -200,7 +200,7 @@ jobs:
       actions: write # Create or update workflow runs and artifacts.
     steps:
       - name: Setup Scripts
-        uses: github/gh-aw/actions/setup@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe # 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw/actions/setup@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91 # bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -233,7 +233,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Scripts
-        uses: github/gh-aw/actions/setup@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe # 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw/actions/setup@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91 # bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -250,9 +250,9 @@ jobs:
             await main();
 
       - name: Install gh-aw
-        uses: github/gh-aw-actions/setup-cli@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw-actions/setup-cli@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
-          version: 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+          version: bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
 
       - name: Run operation
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
@@ -286,7 +286,7 @@ jobs:
       pull-requests: write # Create or update pull requests and review comments.
     steps:
       - name: Setup Scripts
-        uses: github/gh-aw/actions/setup@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe # 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw/actions/setup@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91 # bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -339,7 +339,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Scripts
-        uses: github/gh-aw/actions/setup@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe # 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw/actions/setup@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91 # bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -393,7 +393,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Scripts
-        uses: github/gh-aw/actions/setup@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe # 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw/actions/setup@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91 # bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -410,9 +410,9 @@ jobs:
             await main();
 
       - name: Install gh-aw
-        uses: github/gh-aw-actions/setup-cli@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw-actions/setup-cli@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
-          version: 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+          version: bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
 
       - name: Create missing labels
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
@@ -445,7 +445,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Scripts
-        uses: github/gh-aw/actions/setup@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe # 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw/actions/setup@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91 # bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -462,9 +462,9 @@ jobs:
             await main();
 
       - name: Install gh-aw
-        uses: github/gh-aw-actions/setup-cli@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw-actions/setup-cli@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
-          version: 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+          version: bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
 
       - name: Restore activity report logs cache
         id: activity_report_logs_cache
@@ -554,7 +554,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Scripts
-        uses: github/gh-aw/actions/setup@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe # 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw/actions/setup@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91 # bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -571,9 +571,9 @@ jobs:
             await main();
 
       - name: Install gh-aw
-        uses: github/gh-aw-actions/setup-cli@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw-actions/setup-cli@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
-          version: 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+          version: bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
 
       - name: Restore forecast report logs cache
         id: forecast_report_logs_cache
@@ -651,7 +651,7 @@ jobs:
       issues: write # Create or update issues and comments.
     steps:
       - name: Setup Scripts
-        uses: github/gh-aw/actions/setup@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe # 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw/actions/setup@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91 # bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -694,7 +694,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Scripts
-        uses: github/gh-aw/actions/setup@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe # 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw/actions/setup@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91 # bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -711,9 +711,9 @@ jobs:
             await main();
 
       - name: Install gh-aw
-        uses: github/gh-aw-actions/setup-cli@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw-actions/setup-cli@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
-          version: 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+          version: bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
 
       - name: Validate workflows and file issue on findings
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
@@ -739,7 +739,7 @@ jobs:
       issues: write # Create or update issues and comments.
     steps:
       - name: Setup Scripts
-        uses: github/gh-aw/actions/setup@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe # 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw/actions/setup@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91 # bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
@@ -771,7 +771,7 @@ jobs:
       pull-requests: read # Read pull requests and review comments for workflow context.
     steps:
       - name: Setup Scripts
-        uses: github/gh-aw/actions/setup@8e8e6b81db69929c5e084ee729a50b0a83a7d9fe # 8e8e6b81db69929c5e084ee729a50b0a83a7d9fe
+        uses: github/gh-aw/actions/setup@bdfd0cc8f585e462d3450180d1c0b1f211d2bb91 # bdfd0cc8f585e462d3450180d1c0b1f211d2bb91
         with:
           destination: ${{ runner.temp }}/gh-aw/actions
 
