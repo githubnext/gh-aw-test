@@ -16,6 +16,7 @@ import statistics
 import subprocess
 import sys
 import time
+from collections.abc import Iterable
 from pathlib import Path
 from urllib.parse import quote
 
@@ -63,6 +64,13 @@ def parse_time(value: str | None) -> dt.datetime | None:
 def seconds(start: str | None, end: str | None) -> float | None:
     start_time, end_time = parse_time(start), parse_time(end)
     return (end_time - start_time).total_seconds() if start_time and end_time else None
+
+
+def workflow_completion_seconds(started_at: str, job_end_times: Iterable[str | None]) -> float | None:
+    return max(
+        (duration for end in job_end_times if (duration := seconds(started_at, end)) is not None and duration >= 0),
+        default=None,
+    )
 
 
 def rate_limit_delay(error: str, attempt: int) -> float:
@@ -357,6 +365,12 @@ def collect(repository: str, workflow: str, cache_dir: Path, limit: int | None, 
         revision = revisions.get(compiler_version, {})
         gh_aw_commit = revision.get("sha") if isinstance(revision, dict) else None
         gh_aw_committed_at = revision.get("committed_at") if isinstance(revision, dict) else None
+        # The jobs endpoint can also include synthetic check runs, which have no steps.
+        completion_seconds = workflow_completion_seconds(
+            run["run_started_at"], (job.get("completed_at") for job in jobs["jobs"] if job.get("steps"))
+        )
+        if completion_seconds is None:
+            print(f"Run {run_id}: no job completion timestamp at or after workflow start", file=sys.stderr)
         records.append({
             "run_id": run_id,
             "run_number": run["run_number"],
@@ -368,7 +382,7 @@ def collect(repository: str, workflow: str, cache_dir: Path, limit: int | None, 
             "gh_aw_ref_kind": classify_gh_aw_ref(compiler_version, release_kinds),
             "gh_aw_commit": gh_aw_commit,
             "gh_aw_committed_at": gh_aw_committed_at,
-            "time_to_complete_seconds": seconds(run["run_started_at"], run["updated_at"]),
+            "time_to_complete_seconds": completion_seconds,
             "agent_job_seconds": seconds(agent["started_at"], agent["completed_at"]),
             "copilot_step_seconds": seconds(engine_step["started_at"], engine_step["completed_at"]) if engine_step else None,
             **copilot_phases,
@@ -805,7 +819,7 @@ def write_outputs(output_dir: Path, records: list[dict[str, object]]) -> None:
         ("released", "samples"),
     ):
         append_report_cell(lines, output_dir, records, ref_kind, mode)
-    lines.extend(["", "## Method", "", "Each section fixes both independent dimensions: gh-aw source (`main` or combined stable/pre-release `released`) and execution mode (`inference` or `samples`). Only overall-successful `workflow_dispatch` runs with a successful `agent` job are included. Candidate regression baselines use up to ten preceding observations from the same section and step; displayed regression episodes are limited to the six weeks before report generation. A step is graphed when it has a sustained cost, recent slowdown, or recent regression. Runs with missing compiler metadata remain in CSV/JSON but are excluded from graphs.", "", "For inference runs, `Execute GitHub Copilot CLI` is additionally split using timestamped runtime markers: **AWF startup** is step start to the AWF agent-container entrypoint, **harness startup** is that entrypoint to the first Copilot process start, and **Copilot process** is the first process start through the final process close (including retries and retry delays). Cleanup after process close remains visible only in the full step duration, while unavailable markers produce no phase value.", ""])
+    lines.extend(["", "## Method", "", "Each section fixes both independent dimensions: gh-aw source (`main` or combined stable/pre-release `released`) and execution mode (`inference` or `samples`). Only overall-successful `workflow_dispatch` runs with a successful `agent` job are included. Candidate regression baselines use up to ten preceding observations from the same section and step; displayed regression episodes are limited to the six weeks before report generation. A step is graphed when it has a sustained cost, recent slowdown, or recent regression. Runs with missing compiler metadata remain in CSV/JSON but are excluded from graphs.", "", "**Workflow complete** is measured from workflow start to the last job with steps to finish. Synthetic check runs and later updates to run metadata do not count.", "", "For inference runs, `Execute GitHub Copilot CLI` is additionally split using timestamped runtime markers: **AWF startup** is step start to the AWF agent-container entrypoint, **harness startup** is that entrypoint to the first Copilot process start, and **Copilot process** is the first process start through the final process close (including retries and retry delays). Cleanup after process close remains visible only in the full step duration, while unavailable markers produce no phase value.", ""])
     (output_dir / "report.md").write_text("\n".join(lines))
 
 

@@ -4,7 +4,21 @@
 import datetime as dt
 import unittest
 
-from report_workflow_history import copilot_phase_timings, regressions, step_regression_episodes
+from report_workflow_history import copilot_phase_timings, regressions, step_regression_episodes, workflow_completion_seconds
+
+
+class WorkflowCompletionTests(unittest.TestCase):
+    def test_uses_latest_job_end_independent_of_job_order(self):
+        self.assertEqual(
+            workflow_completion_seconds(
+                "2026-06-18T00:33:11Z",
+                ["2026-06-18T00:37:51Z", None, "2026-06-18T00:34:13Z"],
+            ),
+            280.0,
+        )
+
+    def test_omits_duration_when_no_job_completed_in_the_run(self):
+        self.assertIsNone(workflow_completion_seconds("2026-06-18T00:33:11Z", [None, "2026-06-17T23:00:00Z"]))
 
 
 class CopilotPhaseTimingsTests(unittest.TestCase):

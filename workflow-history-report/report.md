@@ -8,7 +8,7 @@
 
 | Run or job | Samples | Median | P90 |
 |---|---:|---:|---:|
-| Workflow complete | 165 | 374.0s | 487.6s |
+| Workflow complete | 165 | 369.0s | 455.0s |
 | Workflow start to proxy step | 165 | 120.0s | 156.0s |
 | Proxy step to first reasoning/sample | 157 | 23.5s | 37.6s |
 | Copilot phase — AWF startup | 157 | 15.7s | 22.0s |
@@ -196,7 +196,7 @@ No candidate regressions in the last six weeks.
 
 | Run or job | Samples | Median | P90 |
 |---|---:|---:|---:|
-| Workflow complete | 156 | 228.5s | 14033281.0s |
+| Workflow complete | 156 | 219.0s | 277.0s |
 | Workflow start to proxy step | 156 | 107.0s | 142.0s |
 | Proxy step to first reasoning/sample | 156 | 0.0s | 1.0s |
 | Job `activation` | 156 | 49.0s | 72.0s |
@@ -296,7 +296,7 @@ No candidate regressions in the last six weeks.
 
 | Run or job | Samples | Median | P90 |
 |---|---:|---:|---:|
-| Workflow complete | 291 | 128.0s | 190.0s |
+| Workflow complete | 291 | 128.0s | 169.0s |
 | Workflow start to proxy step | 291 | 70.0s | 97.0s |
 | Proxy step to first reasoning/sample | 291 | 0.0s | 1.0s |
 | Job `activation` | 291 | 19.0s | 34.0s |
@@ -375,5 +375,7 @@ No candidate regressions in the last six weeks.
 ## Method
 
 Each section fixes both independent dimensions: gh-aw source (`main` or combined stable/pre-release `released`) and execution mode (`inference` or `samples`). Only overall-successful `workflow_dispatch` runs with a successful `agent` job are included. Candidate regression baselines use up to ten preceding observations from the same section and step; displayed regression episodes are limited to the six weeks before report generation. A step is graphed when it has a sustained cost, recent slowdown, or recent regression. Runs with missing compiler metadata remain in CSV/JSON but are excluded from graphs.
+
+**Workflow complete** is measured from workflow start to the last job with steps to finish. Synthetic check runs and later updates to run metadata do not count.
 
 For inference runs, `Execute GitHub Copilot CLI` is additionally split using timestamped runtime markers: **AWF startup** is step start to the AWF agent-container entrypoint, **harness startup** is that entrypoint to the first Copilot process start, and **Copilot process** is the first process start through the final process close (including retries and retry delays). Cleanup after process close remains visible only in the full step duration, while unavailable markers produce no phase value.
