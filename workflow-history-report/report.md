@@ -8,7 +8,7 @@
 
 | Run or job | Samples | Median | P90 |
 |---|---:|---:|---:|
-| Workflow complete | 165 | 369.0s | 455.0s |
+| Workflow complete | 165 | 369.0s | 454.6s |
 | Workflow start to proxy step | 165 | 120.0s | 156.0s |
 | Proxy step to first reasoning/sample | 157 | 23.5s | 37.6s |
 | Copilot phase — AWF startup | 157 | 15.7s | 22.0s |
@@ -123,7 +123,7 @@
 
 | Run or job | Samples | Median | P90 |
 |---|---:|---:|---:|
-| Workflow complete | 36 | 230.5s | 356.0s |
+| Workflow complete | 36 | 229.0s | 355.5s |
 | Workflow start to proxy step | 36 | 64.0s | 98.0s |
 | Proxy step to first reasoning/sample | 36 | 21.4s | 28.5s |
 | Copilot phase — AWF startup | 36 | 13.5s | 18.4s |
@@ -190,27 +190,27 @@ No candidate regressions in the last six weeks.
 
 ## Run, job & step times (`main`, using samples)
 
-**156 successful runs.** Regressions shown below are limited to the last six weeks.
+**157 successful runs.** Regressions shown below are limited to the last six weeks.
 
 ![Run and job times for main, using samples](timing-main-samples.svg)
 
 | Run or job | Samples | Median | P90 |
 |---|---:|---:|---:|
-| Workflow complete | 156 | 219.0s | 277.0s |
-| Workflow start to proxy step | 156 | 107.0s | 142.0s |
-| Proxy step to first reasoning/sample | 156 | 0.0s | 1.0s |
-| Job `activation` | 156 | 49.0s | 72.0s |
-| Job `agent` | 156 | 53.5s | 77.5s |
+| Workflow complete | 157 | 218.0s | 275.6s |
+| Workflow start to proxy step | 157 | 107.0s | 142.0s |
+| Proxy step to first reasoning/sample | 157 | 0.0s | 1.0s |
+| Job `activation` | 157 | 49.0s | 71.8s |
+| Job `agent` | 157 | 54.0s | 77.4s |
 | Job `detection` | 0 | n/a | n/a |
-| Job `safe_outputs` | 156 | 38.0s | 64.5s |
-| Job `conclusion` | 156 | 40.0s | 65.5s |
+| Job `safe_outputs` | 157 | 38.0s | 64.4s |
+| Job `conclusion` | 157 | 40.0s | 65.4s |
 | Major step `Install AWF binary` | 22 | 12.0s | 13.9s |
-| Major step `Download container images` | 156 | 11.0s | 15.0s |
-| Major step `Set up job` | 156 | 9.0s | 16.0s |
-| Major step `Start MCP Gateway` | 156 | 7.0s | 13.0s |
+| Major step `Download container images` | 157 | 11.0s | 15.0s |
+| Major step `Set up job` | 157 | 9.0s | 16.0s |
+| Major step `Start MCP Gateway` | 157 | 7.0s | 13.0s |
 | Major step `Print firewall logs` | 1 | 5.0s | 5.0s |
-| Major step `Install GitHub Copilot CLI` | 156 | 4.0s | 12.0s |
-| Major step `Setup Scripts` | 155 | 3.0s | 7.0s |
+| Major step `Install GitHub Copilot CLI` | 157 | 4.0s | 12.0s |
+| Major step `Setup Scripts` | 156 | 3.0s | 7.0s |
 | Major step `Checkout repository` | 26 | 2.0s | 3.0s |
 | Major step `Download activation artifact` | 54 | 2.0s | 2.0s |
 | Major step `Upload agent artifacts` | 33 | 2.0s | 2.0s |
@@ -290,29 +290,29 @@ No candidate regressions in the last six weeks.
 
 ## Run, job & step times (`released`, using samples)
 
-**291 successful runs.** Regressions shown below are limited to the last six weeks.
+**293 successful runs.** Regressions shown below are limited to the last six weeks.
 
 ![Run and job times for released, using samples](timing-released-samples.svg)
 
 | Run or job | Samples | Median | P90 |
 |---|---:|---:|---:|
-| Workflow complete | 291 | 128.0s | 169.0s |
-| Workflow start to proxy step | 291 | 70.0s | 97.0s |
-| Proxy step to first reasoning/sample | 291 | 0.0s | 1.0s |
-| Job `activation` | 291 | 19.0s | 34.0s |
-| Job `agent` | 291 | 47.0s | 67.0s |
+| Workflow complete | 293 | 127.0s | 167.8s |
+| Workflow start to proxy step | 293 | 70.0s | 97.0s |
+| Proxy step to first reasoning/sample | 293 | 0.0s | 1.0s |
+| Job `activation` | 293 | 19.0s | 33.8s |
+| Job `agent` | 293 | 47.0s | 67.0s |
 | Job `detection` | 0 | n/a | n/a |
-| Job `safe_outputs` | 291 | 14.0s | 22.0s |
-| Job `conclusion` | 291 | 17.0s | 26.0s |
-| Major step `Install AWF binary` | 55 | 12.0s | 14.0s |
-| Major step `Download container images` | 291 | 10.0s | 17.0s |
+| Job `safe_outputs` | 293 | 14.0s | 22.0s |
+| Job `conclusion` | 293 | 17.0s | 26.0s |
+| Major step `Install AWF binary` | 56 | 11.5s | 14.0s |
+| Major step `Download container images` | 293 | 10.0s | 17.0s |
 | Major step `Install ripgrep` | 8 | 9.0s | 18.0s |
-| Major step `Start MCP Gateway` | 291 | 8.0s | 13.0s |
-| Major step `Install GitHub Copilot CLI` | 289 | 5.0s | 14.0s |
-| Major step `Set up job` | 246 | 3.0s | 4.0s |
-| Major step `Setup Scripts` | 277 | 3.0s | 5.4s |
+| Major step `Start MCP Gateway` | 293 | 8.0s | 13.8s |
+| Major step `Install GitHub Copilot CLI` | 291 | 5.0s | 14.0s |
+| Major step `Set up job` | 248 | 3.0s | 4.0s |
+| Major step `Setup Scripts` | 279 | 3.0s | 5.2s |
 | Major step `Download activation artifact` | 100 | 2.0s | 2.0s |
-| Major step `Upload agent artifacts` | 60 | 2.0s | 2.0s |
+| Major step `Upload agent artifacts` | 61 | 2.0s | 2.0s |
 | Major step `Stop MCP Gateway` | 32 | 2.0s | 2.0s |
 | Major step `Checkout repository` | 33 | 2.0s | 3.0s |
 | Major step `Upload agent output fallback artifact` | 25 | 2.0s | 2.0s |
