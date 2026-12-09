@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="729" viewBox="0 0 1200 729">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="685" viewBox="0 0 1200 685">
 <rect width="100%" height="100%" fill="white"/>
 <style>text{font-family:ui-monospace,monospace;font-size:13px}.axis{stroke:#57606a;stroke-width:1}.grid{stroke:#d8dee4;stroke-width:1}</style>
 <text x="65" y="30" font-size="20">Major step timing: activation job (main, using inference)</text>
@@ -24,46 +24,38 @@
 <line class="grid" x1="867.5" y1="75" x2="867.5" y2="465"/>
 <line class="grid" x1="1001.2" y1="75" x2="1001.2" y2="465"/>
 <line class="grid" x1="1135.0" y1="75" x2="1135.0" y2="465"/>
-<polyline points="1060.0,460.7 1066.2,452.2 1072.5,456.5 1079.0,456.5 1085.1,460.7 1091.4,456.5 1097.7,456.5 1103.5,460.7 1110.1,400.9 1116.4,460.7 1122.6,460.7 1128.4,460.7 1135.0,460.7" fill="none" stroke="#0969da" stroke-width="2"><title>Checkout base repository snapshot</title></polyline>
-<line x1="1110.1" y1="400.9" x2="1092.1" y2="422.9" stroke="#0969da" stroke-width="1"/>
-<circle cx="1092.1" cy="422.9" r="11" fill="white" stroke="#0969da" stroke-width="2"><title>R3: Checkout base repository snapshot, inference, 15.0s</title></circle>
-<text x="1092.1" y="426.9" fill="#0969da" font-size="10" font-weight="bold" text-anchor="middle">R3</text>
+<polyline points="65.0,328.3 72.1,362.5 77.9,345.4 86.1,366.8 90.2,353.9 93.2,183.1 93.8,353.9 96.7,260.0 113.9,260.0 120.0,366.8 126.3,353.9 132.4,332.6 138.4,341.1 150.3,332.6 157.0,362.5 161.2,341.1 167.8,358.2 175.0,353.9 186.6,332.6 193.0,187.3 198.6,221.5 205.4,353.9 210.8,277.0 217.5,285.6 224.0,349.7 230.6,230.1 236.5,332.6 242.7,366.8 246.9,362.5 255.2,298.4 261.1,281.3 266.3,345.4 271.3,341.1 279.8,319.8 284.1,336.9 291.6,353.9 298.1,144.6 303.8,230.1 309.9,255.7 316.4,366.8 322.6,298.4 328.1,298.4 334.7,328.3 341.1,234.3 347.6,324.0 353.6,255.7 359.8,311.2 372.1,328.3 378.0,358.2 383.7,195.9 389.5,332.6 402.8,277.0 407.6,349.7 414.2,332.6 420.1,324.0 427.4,324.0 433.4,353.9 439.7,260.0 445.2,336.9 452.0,328.3 458.1,336.9 465.2,341.1 471.2,358.2 477.5,324.0 483.6,311.2 488.6,328.3 496.2,294.1 502.4,349.7 507.9,311.2 514.1,306.9 526.6,315.5 532.7,324.0 539.2,324.0 544.8,302.7 551.2,315.5 557.2,319.8 563.4,311.2 569.3,306.9 575.5,306.9 581.2,349.7 588.0,311.2 594.2,166.0 600.4,311.2 606.5,328.3 606.5,157.4 612.2,204.4 617.8,319.8 620.2,217.2 624.8,311.2 630.5,315.5 630.5,247.1 633.2,294.1 640.0,315.5 640.0,289.9 655.5,311.2 667.4,272.8 673.9,319.8 678.9,336.9 686.0,324.0 687.0,328.3 698.0,319.8 704.8,328.3 711.0,328.3 716.8,336.9 723.3,336.9 729.6,302.7 734.2,332.6 741.3,294.1 753.9,345.4 760.2,328.3 766.1,315.5 772.1,319.8 778.6,353.9 784.5,332.6 790.3,324.0 796.9,289.9 797.5,341.1 803.2,328.3 809.0,319.8 814.8,302.7 821.6,315.5 833.9,294.1 839.9,298.4 845.7,306.9 848.9,306.9 858.4,294.1 864.6,247.1 870.3,315.5 876.4,255.7 880.4,319.8 888.5,289.9 894.6,315.5 901.3,324.0 907.5,332.6 913.6,302.7 925.5,302.7 930.4,311.2 938.0,324.0 944.4,225.8 950.6,324.0 956.7,306.9 962.9,324.0 969.0,319.8 975.2,281.3 986.8,324.0 993.6,319.8 999.8,319.8 1005.7,306.9 1011.0,319.8 1017.3,281.3 1024.4,324.0 1030.5,230.1 1048.5,315.5 1054.7,289.9 1060.9,264.2 1067.4,324.0 1073.4,315.5 1079.6,315.5 1085.9,315.5 1091.5,255.7 1098.1,110.5 1104.3,230.1 1110.4,289.9 1116.2,302.7 1122.7,208.7 1135.0,255.7" fill="none" stroke="#0969da" stroke-width="2"><title>Set up job</title></polyline>
+<line x1="944.4" y1="225.8" x2="926.4" y2="203.8" stroke="#0969da" stroke-width="1"/>
+<circle cx="926.4" cy="203.8" r="11" fill="white" stroke="#0969da" stroke-width="2"><title>R1: Set up job, inference, 56.0s</title></circle>
+<text x="926.4" y="207.8" fill="#0969da" font-size="10" font-weight="bold" text-anchor="middle">R1</text>
+<line x1="1030.5" y1="230.1" x2="1048.5" y2="208.1" stroke="#0969da" stroke-width="1"/>
+<circle cx="1048.5" cy="208.1" r="11" fill="white" stroke="#0969da" stroke-width="2"><title>R2: Set up job, inference, 55.0s</title></circle>
+<text x="1048.5" y="212.1" fill="#0969da" font-size="10" font-weight="bold" text-anchor="middle">R2</text>
+<line x1="1098.1" y1="110.5" x2="1080.1" y2="132.5" stroke="#0969da" stroke-width="1"/>
+<circle cx="1080.1" cy="132.5" r="11" fill="white" stroke="#0969da" stroke-width="2"><title>R3: Set up job, inference, 83.0s</title></circle>
+<text x="1080.1" y="136.5" fill="#0969da" font-size="10" font-weight="bold" text-anchor="middle">R3</text>
+<line x1="1122.7" y1="208.7" x2="1124.0" y2="230.7" stroke="#0969da" stroke-width="1"/>
+<circle cx="1124.0" cy="230.7" r="11" fill="white" stroke="#0969da" stroke-width="2"><title>R4: Set up job, inference, 60.0s</title></circle>
+<text x="1124.0" y="234.7" fill="#0969da" font-size="10" font-weight="bold" text-anchor="middle">R4</text>
 <line x1="65" y1="521" x2="100" y2="521" stroke="#0969da" stroke-width="3"/>
-<text x="110" y="525">Checkout base repository snapshot</text>
-<polyline points="65.0,328.3 72.2,362.5 78.1,345.4 86.4,366.8 90.5,353.9 93.6,183.1 94.2,353.9 97.1,260.0 114.5,260.0 120.6,366.8 127.0,353.9 133.2,332.6 139.3,341.1 151.3,332.6 158.1,362.5 162.3,341.1 169.0,358.2 176.3,353.9 188.1,332.6 194.5,187.3 200.1,221.5 207.0,353.9 212.5,277.0 219.3,285.6 225.8,349.7 232.5,230.1 238.5,332.6 244.8,366.8 249.1,362.5 257.4,298.4 263.4,281.3 268.6,345.4 273.7,341.1 282.3,319.8 286.6,336.9 294.2,353.9 300.8,144.6 306.5,230.1 312.8,255.7 319.3,366.8 325.6,298.4 331.2,298.4 337.9,328.3 344.3,234.3 350.9,324.0 357.0,255.7 363.3,311.2 375.7,328.3 381.6,358.2 387.4,195.9 393.2,332.6 406.7,277.0 411.6,349.7 418.3,332.6 424.2,324.0 431.7,324.0 437.6,353.9 444.1,260.0 449.7,336.9 456.5,328.3 462.7,336.9 469.8,341.1 476.0,358.2 482.3,324.0 488.5,311.2 493.5,328.3 501.2,294.1 507.5,349.7 513.0,311.2 519.4,306.9 531.9,315.5 538.2,324.0 544.8,324.0 550.4,302.7 556.9,315.5 562.9,319.8 569.2,311.2 575.1,306.9 581.5,306.9 587.2,349.7 594.1,311.2 600.4,166.0 606.6,311.2 612.8,328.3 612.8,157.4 618.6,204.4 624.2,319.8 626.6,217.2 631.3,311.2 637.1,315.5 637.1,247.1 639.8,294.1 646.7,315.5 646.7,289.9 662.3,311.2 674.5,272.8 681.0,319.8 686.0,336.9 693.2,324.0 694.3,328.3 705.4,319.8 712.3,328.3 718.5,328.3 724.4,336.9 731.0,336.9 737.3,302.7 742.0,332.6 749.2,294.1 761.9,345.4 768.3,328.3 774.3,315.5 780.4,319.8 787.0,353.9 792.9,332.6 798.7,324.0 805.4,289.9 806.0,341.1 811.8,328.3 817.6,319.8 823.6,302.7 830.4,315.5 842.8,294.1 849.0,298.4 854.8,306.9 858.0,306.9 867.6,294.1 873.9,247.1 879.7,315.5 885.9,255.7 889.9,319.8 898.1,289.9 904.2,315.5 911.1,324.0 917.4,332.6 923.5,302.7 935.5,302.7 940.5,311.2 948.2,324.0 954.6,225.8 961.0,324.0 967.1,306.9 973.3,324.0 979.5,319.8 985.8,281.3 997.5,324.0 1004.4,319.8 1010.7,319.8 1016.7,306.9 1022.0,319.8 1028.4,281.3 1035.5,324.0 1041.8,230.1 1060.0,315.5 1066.2,289.9 1072.5,264.2 1079.0,324.0 1085.1,315.5 1091.4,315.5 1097.7,315.5 1103.5,255.7 1110.1,110.5 1116.4,230.1 1122.6,289.9 1128.4,302.7 1135.0,208.7" fill="none" stroke="#cf222e" stroke-width="2"><title>Set up job</title></polyline>
-<line x1="954.6" y1="225.8" x2="936.6" y2="203.8" stroke="#cf222e" stroke-width="1"/>
-<circle cx="936.6" cy="203.8" r="11" fill="white" stroke="#cf222e" stroke-width="2"><title>R1: Set up job, inference, 56.0s</title></circle>
-<text x="936.6" y="207.8" fill="#cf222e" font-size="10" font-weight="bold" text-anchor="middle">R1</text>
-<line x1="1041.8" y1="230.1" x2="1059.8" y2="208.1" stroke="#cf222e" stroke-width="1"/>
-<circle cx="1059.8" cy="208.1" r="11" fill="white" stroke="#cf222e" stroke-width="2"><title>R2: Set up job, inference, 55.0s</title></circle>
-<text x="1059.8" y="212.1" fill="#cf222e" font-size="10" font-weight="bold" text-anchor="middle">R2</text>
-<line x1="1110.1" y1="110.5" x2="1124.0" y2="132.5" stroke="#cf222e" stroke-width="1"/>
-<circle cx="1124.0" cy="132.5" r="11" fill="white" stroke="#cf222e" stroke-width="2"><title>R4: Set up job, inference, 83.0s</title></circle>
-<text x="1124.0" y="136.5" fill="#cf222e" font-size="10" font-weight="bold" text-anchor="middle">R4</text>
-<line x1="1135.0" y1="208.7" x2="1124.0" y2="178.7" stroke="#cf222e" stroke-width="1"/>
-<circle cx="1124.0" cy="178.7" r="11" fill="white" stroke="#cf222e" stroke-width="2"><title>R5: Set up job, inference, 60.0s</title></circle>
-<text x="1124.0" y="182.7" fill="#cf222e" font-size="10" font-weight="bold" text-anchor="middle">R5</text>
-<line x1="65" y1="543" x2="100" y2="543" stroke="#cf222e" stroke-width="3"/>
-<text x="110" y="547">Set up job</text>
+<text x="110" y="525">Set up job</text>
 <text x="65.0" y="490" text-anchor="start">2026-06-18</text>
 <text x="198.8" y="490" text-anchor="middle">2026-07-09</text>
 <text x="332.5" y="490" text-anchor="middle">2026-07-31</text>
-<text x="466.2" y="490" text-anchor="middle">2026-08-21</text>
-<text x="600.0" y="490" text-anchor="middle">2026-09-12</text>
-<text x="733.8" y="490" text-anchor="middle">2026-10-03</text>
-<text x="867.5" y="490" text-anchor="middle">2026-10-25</text>
-<text x="1001.2" y="490" text-anchor="middle">2026-11-15</text>
-<text x="1135.0" y="490" text-anchor="end">2026-12-07</text>
+<text x="466.2" y="490" text-anchor="middle">2026-08-22</text>
+<text x="600.0" y="490" text-anchor="middle">2026-09-13</text>
+<text x="733.8" y="490" text-anchor="middle">2026-10-04</text>
+<text x="867.5" y="490" text-anchor="middle">2026-10-26</text>
+<text x="1001.2" y="490" text-anchor="middle">2026-11-17</text>
+<text x="1135.0" y="490" text-anchor="end">2026-12-09</text>
 <line class="axis" x1="65" y1="465" x2="1135" y2="465"/>
-<text x="65" y="587" font-size="16" font-weight="bold">Regression episodes</text>
-<text x="65" y="615" fill="#cf222e" font-weight="bold">R1</text>
-<text x="99" y="615">2026-11-08  Set up job / inference  +58%</text>
-<text x="65" y="637" fill="#cf222e" font-weight="bold">R2</text>
-<text x="99" y="637">2026-11-22  Set up job / inference  +62%</text>
-<text x="65" y="659" fill="#0969da" font-weight="bold">R3</text>
-<text x="99" y="659">2026-12-03  Checkout base repository snapshot / inference  +650%</text>
-<text x="65" y="681" fill="#cf222e" font-weight="bold">R4</text>
-<text x="99" y="681">2026-12-03  Set up job / inference  +137%</text>
-<text x="65" y="703" fill="#cf222e" font-weight="bold">R5</text>
-<text x="99" y="703">2026-12-07  Set up job / inference  +52%</text>
+<text x="65" y="565" font-size="16" font-weight="bold">Regression episodes</text>
+<text x="65" y="593" fill="#0969da" font-weight="bold">R1</text>
+<text x="99" y="593">2026-11-08  Set up job / inference  +58%</text>
+<text x="65" y="615" fill="#0969da" font-weight="bold">R2</text>
+<text x="99" y="615">2026-11-22  Set up job / inference  +62%</text>
+<text x="65" y="637" fill="#0969da" font-weight="bold">R3</text>
+<text x="99" y="637">2026-12-03  Set up job / inference  +137%</text>
+<text x="65" y="659" fill="#0969da" font-weight="bold">R4</text>
+<text x="99" y="659">2026-12-07  Set up job / inference  +52%</text>
 </svg>
