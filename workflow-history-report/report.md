@@ -2,35 +2,35 @@
 
 ## Run, job & step times (`main`, using inference)
 
-**167 successful runs.** Regressions shown below are limited to the last six weeks.
+**168 successful runs.** Regressions shown below are limited to the last six weeks.
 
 ![Run and job times for main, using inference](timing-main-inference.svg)
 
 | Run or job | Samples | Median | P90 |
 |---|---:|---:|---:|
-| Workflow complete | 167 | 369.0s | 454.4s |
-| Workflow start to proxy step | 167 | 120.0s | 156.0s |
-| Proxy step to first reasoning/sample | 159 | 23.6s | 37.5s |
-| Copilot phase — AWF startup | 159 | 15.9s | 22.2s |
-| Copilot phase — harness startup | 159 | 3.0s | 9.0s |
-| Copilot phase — Copilot process | 159 | 6.6s | 12.2s |
-| Job `activation` | 167 | 51.0s | 75.4s |
-| Job `agent` | 167 | 95.0s | 164.4s |
-| Job `detection` | 167 | 81.0s | 107.0s |
-| Job `safe_outputs` | 167 | 45.0s | 74.4s |
-| Job `conclusion` | 167 | 50.0s | 68.8s |
-| Major step `Execute GitHub Copilot CLI` | 167 | 30.0s | 110.4s |
-| Major step `Set up job` | 167 | 19.0s | 24.0s |
+| Workflow complete | 168 | 369.0s | 455.6s |
+| Workflow start to proxy step | 168 | 120.0s | 156.0s |
+| Proxy step to first reasoning/sample | 160 | 23.7s | 37.5s |
+| Copilot phase — AWF startup | 160 | 16.0s | 22.2s |
+| Copilot phase — harness startup | 160 | 3.0s | 9.0s |
+| Copilot phase — Copilot process | 160 | 6.6s | 12.2s |
+| Job `activation` | 168 | 51.0s | 76.3s |
+| Job `agent` | 168 | 95.5s | 164.3s |
+| Job `detection` | 168 | 81.0s | 107.0s |
+| Job `safe_outputs` | 168 | 45.5s | 74.3s |
+| Job `conclusion` | 168 | 50.0s | 68.6s |
+| Major step `Execute GitHub Copilot CLI` | 168 | 30.5s | 110.3s |
+| Major step `Set up job` | 168 | 19.0s | 24.0s |
 | Major step `Install ripgrep` | 6 | 14.0s | 19.0s |
-| Major step `Download container images` | 167 | 11.0s | 18.0s |
-| Major step `Start MCP Gateway` | 167 | 7.0s | 14.0s |
-| Major step `Install GitHub Copilot CLI` | 167 | 5.0s | 13.0s |
-| Major step `Setup Scripts` | 166 | 3.0s | 8.0s |
-| Major step `Download activation artifact` | 67 | 2.0s | 2.0s |
-| Major step `Upload agent artifacts` | 52 | 2.0s | 2.0s |
+| Major step `Download container images` | 168 | 11.0s | 18.0s |
+| Major step `Start MCP Gateway` | 168 | 7.0s | 14.0s |
+| Major step `Install GitHub Copilot CLI` | 168 | 5.0s | 13.0s |
+| Major step `Setup Scripts` | 167 | 3.0s | 8.0s |
+| Major step `Download activation artifact` | 68 | 2.0s | 2.0s |
+| Major step `Upload agent artifacts` | 53 | 2.0s | 2.0s |
 | Major step `Checkout repository` | 27 | 2.0s | 3.0s |
-| Major step `Install AWF binary` | 29 | 2.0s | 13.2s |
-| Major step `Stop MCP Gateway` | 20 | 2.0s | 2.0s |
+| Major step `Install AWF binary` | 30 | 2.0s | 13.1s |
+| Major step `Stop MCP Gateway` | 21 | 2.0s | 2.0s |
 | Major step `Print firewall logs` | 2 | 2.0s | 2.0s |
 | Major step `Audit pre-agent workspace` | 1 | 2.0s | 2.0s |
 | Major step `Upload agent output fallback artifact` | 10 | 2.0s | 2.0s |
@@ -50,6 +50,8 @@
 | R3 | 2026-12-03 | Checkout base repository snapshot | 15.0s | 2.0s | 650% | [#833](https://github.com/githubnext/gh-aw-test/actions/runs/47026403429) | `300e95a222` / `300e95a222df` |
 | R4 | 2026-12-03 | Set up job | 83.0s | 35.0s | 137% | [#833](https://github.com/githubnext/gh-aw-test/actions/runs/47026403429) | `300e95a222` / `300e95a222df` |
 | R5 | 2026-12-07 | Set up job | 60.0s | 39.5s | 52% | [#849](https://github.com/githubnext/gh-aw-test/actions/runs/47741175797) | `6b5c6a5b4e` / `6b5c6a5b4e7a` |
+| R6 | 2026-12-11 | Set up job | 107.0s | 45.0s | 138% | [#865](https://github.com/githubnext/gh-aw-test/actions/runs/48704814121) | `6230d5a22f` / `6230d5a22ffa` |
+| R7 | 2026-12-11 | Setup Scripts | 36.0s | 6.0s | 500% | [#865](https://github.com/githubnext/gh-aw-test/actions/runs/48704814121) | `6230d5a22f` / `6230d5a22ffa` |
 
 ### Major step times for job `agent` (`main`, using inference)
 
@@ -189,30 +191,30 @@ No candidate regressions in the last six weeks.
 
 ## Run, job & step times (`main`, using samples)
 
-**159 successful runs.** Regressions shown below are limited to the last six weeks.
+**160 successful runs.** Regressions shown below are limited to the last six weeks.
 
 ![Run and job times for main, using samples](timing-main-samples.svg)
 
 | Run or job | Samples | Median | P90 |
 |---|---:|---:|---:|
-| Workflow complete | 159 | 219.0s | 278.0s |
-| Workflow start to proxy step | 159 | 107.0s | 142.0s |
-| Proxy step to first reasoning/sample | 159 | 0.0s | 1.0s |
-| Job `activation` | 159 | 49.0s | 71.4s |
-| Job `agent` | 159 | 54.0s | 78.0s |
+| Workflow complete | 160 | 219.5s | 278.3s |
+| Workflow start to proxy step | 160 | 107.0s | 142.1s |
+| Proxy step to first reasoning/sample | 160 | 0.0s | 1.0s |
+| Job `activation` | 160 | 49.0s | 73.0s |
+| Job `agent` | 160 | 54.0s | 78.0s |
 | Job `detection` | 0 | n/a | n/a |
-| Job `safe_outputs` | 159 | 38.0s | 65.2s |
-| Job `conclusion` | 159 | 40.0s | 66.2s |
+| Job `safe_outputs` | 160 | 38.0s | 65.1s |
+| Job `conclusion` | 160 | 40.0s | 66.1s |
 | Major step `Install AWF binary` | 22 | 12.0s | 13.9s |
-| Major step `Download container images` | 159 | 11.0s | 15.0s |
-| Major step `Set up job` | 159 | 9.0s | 16.0s |
-| Major step `Start MCP Gateway` | 159 | 7.0s | 13.0s |
+| Major step `Download container images` | 160 | 11.0s | 15.0s |
+| Major step `Set up job` | 160 | 9.0s | 16.0s |
+| Major step `Start MCP Gateway` | 160 | 7.0s | 13.0s |
 | Major step `Print firewall logs` | 1 | 5.0s | 5.0s |
-| Major step `Install GitHub Copilot CLI` | 159 | 4.0s | 12.0s |
-| Major step `Setup Scripts` | 158 | 3.0s | 8.0s |
+| Major step `Install GitHub Copilot CLI` | 160 | 4.0s | 12.0s |
+| Major step `Setup Scripts` | 159 | 3.0s | 8.0s |
 | Major step `Checkout repository` | 26 | 2.0s | 3.0s |
-| Major step `Download activation artifact` | 55 | 2.0s | 2.0s |
-| Major step `Upload agent artifacts` | 34 | 2.0s | 2.0s |
+| Major step `Download activation artifact` | 56 | 2.0s | 2.0s |
+| Major step `Upload agent artifacts` | 35 | 2.0s | 2.0s |
 | Major step `Stop MCP Gateway` | 25 | 2.0s | 2.0s |
 | Major step `Upload agent output fallback artifact` | 14 | 2.0s | 2.0s |
 | Major step `Checkout repository (gh-aw default)` | 11 | 2.0s | 2.0s |
@@ -281,40 +283,39 @@ No candidate regressions in the last six weeks.
 
 | Label | Episode | Step | Peak | Prior median | Increase | Run | gh-aw version / commit |
 |---|---|---|---:|---:|---:|---|---|
-| R1 | 2026-10-27 to 2026-10-30 | Set up job | 88.0s | 24.5s | 259% | [#716](https://github.com/githubnext/gh-aw-test/actions/runs/40997496546) | `0c48a3354d` / `0c48a3354d11` |
-| R2 | 2026-11-02 to 2026-11-03 | Set up job | 54.0s | 25.5s | 112% | [#728](https://github.com/githubnext/gh-aw-test/actions/runs/41383278858) | `110ad53df6` / `110ad53df63c` |
-| R3 | 2026-11-03 | Setup Scripts | 21.0s | 5.0s | 320% | [#731](https://github.com/githubnext/gh-aw-test/actions/runs/41571985205) | `b5b1bf7df7` / `b5b1bf7df754` |
-| R4 | 2026-11-18 | Set up job | 43.0s | 23.0s | 87% | [#785](https://github.com/githubnext/gh-aw-test/actions/runs/44230541962) | `gh-aw/work-queue/74f66c64fff49802e66fbf25583d09e2d6b5f69b` / `74f66c64fff4` |
-| R5 | 2026-11-30 | Setup Scripts | 18.0s | 5.5s | 227% | [#822](https://github.com/githubnext/gh-aw-test/actions/runs/46347068815) | `59ad615e7c` / `59ad615e7cbc` |
-| R6 | 2026-12-03 | Set up job | 42.0s | 26.5s | 58% | [#834](https://github.com/githubnext/gh-aw-test/actions/runs/47028635741) | `300e95a222` / `300e95a222df` |
-| R7 | 2026-12-10 | Set up job | 48.0s | 27.0s | 78% | [#862](https://github.com/githubnext/gh-aw-test/actions/runs/48465080801) | `9873730aa1` / `9873730aa1fa` |
+| R1 | 2026-11-02 to 2026-11-03 | Set up job | 54.0s | 25.5s | 112% | [#728](https://github.com/githubnext/gh-aw-test/actions/runs/41383278858) | `110ad53df6` / `110ad53df63c` |
+| R2 | 2026-11-03 | Setup Scripts | 21.0s | 5.0s | 320% | [#731](https://github.com/githubnext/gh-aw-test/actions/runs/41571985205) | `b5b1bf7df7` / `b5b1bf7df754` |
+| R3 | 2026-11-18 | Set up job | 43.0s | 23.0s | 87% | [#785](https://github.com/githubnext/gh-aw-test/actions/runs/44230541962) | `gh-aw/work-queue/74f66c64fff49802e66fbf25583d09e2d6b5f69b` / `74f66c64fff4` |
+| R4 | 2026-11-30 | Setup Scripts | 18.0s | 5.5s | 227% | [#822](https://github.com/githubnext/gh-aw-test/actions/runs/46347068815) | `59ad615e7c` / `59ad615e7cbc` |
+| R5 | 2026-12-03 | Set up job | 42.0s | 26.5s | 58% | [#834](https://github.com/githubnext/gh-aw-test/actions/runs/47028635741) | `300e95a222` / `300e95a222df` |
+| R6 | 2026-12-10 | Set up job | 48.0s | 27.0s | 78% | [#862](https://github.com/githubnext/gh-aw-test/actions/runs/48465080801) | `9873730aa1` / `9873730aa1fa` |
 
 ## Run, job & step times (`released`, using samples)
 
-**297 successful runs.** Regressions shown below are limited to the last six weeks.
+**299 successful runs.** Regressions shown below are limited to the last six weeks.
 
 ![Run and job times for released, using samples](timing-released-samples.svg)
 
 | Run or job | Samples | Median | P90 |
 |---|---:|---:|---:|
-| Workflow complete | 297 | 127.0s | 167.4s |
-| Workflow start to proxy step | 297 | 71.0s | 97.0s |
-| Proxy step to first reasoning/sample | 297 | 0.0s | 1.0s |
-| Job `activation` | 297 | 19.0s | 34.0s |
-| Job `agent` | 297 | 47.0s | 67.0s |
+| Workflow complete | 299 | 127.0s | 168.0s |
+| Workflow start to proxy step | 299 | 72.0s | 97.2s |
+| Proxy step to first reasoning/sample | 299 | 0.0s | 1.0s |
+| Job `activation` | 299 | 19.0s | 34.2s |
+| Job `agent` | 299 | 47.0s | 67.0s |
 | Job `detection` | 0 | n/a | n/a |
-| Job `safe_outputs` | 297 | 14.0s | 22.4s |
-| Job `conclusion` | 297 | 17.0s | 26.0s |
+| Job `safe_outputs` | 299 | 14.0s | 22.2s |
+| Job `conclusion` | 299 | 17.0s | 26.2s |
 | Major step `Install AWF binary` | 56 | 11.5s | 14.0s |
-| Major step `Download container images` | 297 | 10.0s | 17.0s |
+| Major step `Download container images` | 299 | 10.0s | 17.0s |
 | Major step `Install ripgrep` | 8 | 9.0s | 18.0s |
-| Major step `Start MCP Gateway` | 297 | 8.0s | 14.0s |
-| Major step `Install GitHub Copilot CLI` | 295 | 5.0s | 13.6s |
-| Major step `Set up job` | 252 | 3.0s | 4.0s |
-| Major step `Setup Scripts` | 283 | 3.0s | 5.8s |
+| Major step `Start MCP Gateway` | 299 | 8.0s | 14.0s |
+| Major step `Install GitHub Copilot CLI` | 297 | 5.0s | 13.4s |
+| Major step `Set up job` | 254 | 3.0s | 4.0s |
+| Major step `Setup Scripts` | 285 | 3.0s | 6.0s |
 | Major step `Download activation artifact` | 102 | 2.0s | 2.0s |
 | Major step `Upload agent artifacts` | 63 | 2.0s | 2.0s |
-| Major step `Stop MCP Gateway` | 32 | 2.0s | 2.0s |
+| Major step `Stop MCP Gateway` | 33 | 2.0s | 2.0s |
 | Major step `Checkout repository` | 33 | 2.0s | 3.0s |
 | Major step `Upload agent output fallback artifact` | 25 | 2.0s | 2.0s |
 | Major step `Checkout repository (gh-aw default)` | 7 | 2.0s | 2.0s |
