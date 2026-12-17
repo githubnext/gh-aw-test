@@ -55,6 +55,11 @@
       "version": "513eb2555795a126d37f6f076eefc33d77630738",
       "sha": "513eb2555795a126d37f6f076eefc33d77630738"
     },
+    "github/gh-aw/actions/setup@5ccf8fbcb5107004f894a05c38fc8b936b1c99f7": {
+      "repo": "github/gh-aw/actions/setup",
+      "version": "5ccf8fbcb5107004f894a05c38fc8b936b1c99f7",
+      "sha": "5ccf8fbcb5107004f894a05c38fc8b936b1c99f7"
+    },
     "github/gh-aw/actions/setup@6146083a4357f18fedaaa9d10705c2010d205b3f": {
       "repo": "github/gh-aw/actions/setup",
       "version": "6146083a4357f18fedaaa9d10705c2010d205b3f",
