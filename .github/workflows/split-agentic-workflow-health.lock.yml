@@ -2,6 +2,8 @@
 on:
     schedule:
         - cron: 11 5 * * *
+run-name: Daily Agentic Workflow Health
+permissions: {}
 concurrency:
     group: gh-aw-${{ github.workflow }}
     queue: max
@@ -22,5 +24,3 @@ jobs:
         with:
             split_format_version: "1"
             split_signature: sha256:376805323e4cdc616dcc63208438b4bd752719ebe693ec03e78071d392dc3ec0
-permissions: {}
-run-name: Daily Agentic Workflow Health
