@@ -1,9 +1,10 @@
-# gh-aw-metadata: {"compilation_mode":"split","split_role":"caller","split_format_version":1,"split_signature":"sha256:376805323e4cdc616dcc63208438b4bd752719ebe693ec03e78071d392dc3ec0","source":"github/gh-aw/.github/workflows/split-agentic-workflow-health.lock.yml@466d5e080268175c857c3dd6495aa74ccf7fb788","split_callee":{"repository":"github/gh-aw","path":".github/workflows/split-agentic-workflow-health.lock.yml","ref":"466d5e080268175c857c3dd6495aa74ccf7fb788"},"split_events":["schedule"],"schema_version":"v4","compiler_version":"v1.4.15-69-g466d5e08026"}
+# gh-aw-metadata: {"compilation_mode":"split","split_role":"caller","split_format_version":1,"split_signature":"sha256:376805323e4cdc616dcc63208438b4bd752719ebe693ec03e78071d392dc3ec0","source":"github/gh-aw/.github/workflows/split-agentic-workflow-health.lock.yml@51f27284a07712a1a9e7ed4183ce65b4d3be75fa","split_callee":{"repository":"github/gh-aw","path":".github/workflows/split-agentic-workflow-health.lock.yml","ref":"51f27284a07712a1a9e7ed4183ce65b4d3be75fa"},"split_events":["schedule"],"schema_version":"v4","compiler_version":"v1.4.15-73-g51f27284a07"}
 on:
     schedule:
         - cron: 11 5 * * *
 run-name: Daily Agentic Workflow Health
 permissions: {}
+name: Daily Agentic Workflow Health
 concurrency:
     group: gh-aw-${{ github.workflow }}
     queue: max
@@ -20,7 +21,7 @@ jobs:
             GH_AW_DEFAULT_OTLP_HEADERS: ${{ secrets.GH_AW_DEFAULT_OTLP_HEADERS }}
             GH_AW_GITHUB_MCP_SERVER_TOKEN: ${{ secrets.GH_AW_GITHUB_MCP_SERVER_TOKEN }}
             GH_AW_GITHUB_TOKEN: ${{ secrets.GH_AW_GITHUB_TOKEN }}
-        uses: github/gh-aw/.github/workflows/split-agentic-workflow-health.lock.yml@466d5e080268175c857c3dd6495aa74ccf7fb788
+        uses: github/gh-aw/.github/workflows/split-agentic-workflow-health.lock.yml@51f27284a07712a1a9e7ed4183ce65b4d3be75fa
         with:
             split_format_version: "1"
             split_signature: sha256:376805323e4cdc616dcc63208438b4bd752719ebe693ec03e78071d392dc3ec0
