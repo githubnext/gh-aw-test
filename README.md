@@ -125,7 +125,9 @@ Tracking the full matrix of [safe outputs](https://github.com/github/gh-aw/blob/
 - [x] `upload-code-coverage` — test-copilot-upload-code-coverage
 - [x] `upload-artifact` — test-copilot-upload-artifact
 - [x] custom safe-output job artifacts — test-copilot-custom-job-artifacts
-- [x] `dispatch-workflow` work queue — test-copilot-dispatch-work-queue
+- [x] work queue agent dispatcher (`work_queue_submit` + `work_queue_dispatch_next`, worker Claim completion) — test-copilot-dispatch-work-queue (worker: phase-a-work-queue-worker)
+- [x] work queue Claim-scoped `create-issue` through a generated `wq-<pool>` dispatcher — test-copilot-work-queue-create-issue
+- [x] work queue `blocked_by` ordering (blocker claimed in its dependent's turn) — test-copilot-work-queue-blocked-by
 - [x] `noop` — test-copilot-noop
 - [x] `report-incomplete` — test-copilot-report-incomplete
 - [x] `missing-data` — test-copilot-missing-data

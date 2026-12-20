@@ -6,7 +6,8 @@ name: e2e
 #   2. the latest gh-aw pre-release tag (extension mode)
 #   3. the latest gh-aw stable release  (extension mode)
 # The main ref also runs copilot create-issue once with samples=false to retain
-# live inference timing, while the full suite remains deterministic.
+# live inference timing, plus the work-queue tests, which samples mode cannot
+# drive; the full suite remains deterministic.
 #
 # Execution model
 # ---------------
@@ -45,7 +46,7 @@ on:
         default: quick
         options:
           - quick            # main / source / samples=true   (fast, deterministic)
-          - main-live        # main / source / samples=false  (targeted Copilot create-issue inference)
+          - main-live        # main / source / samples=false  (targeted Copilot create-issue + work-queue inference)
           - release          # latest release / extension / samples=true
           - prerelease       # latest pre-release / extension / samples=true
           - full             # full matrix, run serially
@@ -343,8 +344,9 @@ jobs:
           fi
 
           if [[ "${{ matrix.entry.targeted || false }}" == "true" ]]; then
-            # Keep one nightly live inference run for historical timing.
-            TESTS=('test-copilot-create-issue')
+            # Keep one nightly live inference run for historical timing, and run
+            # the work-queue tests, which samples mode skips.
+            TESTS=('test-copilot-create-issue' 'test-copilot-dispatch-work-queue' 'test-copilot-work-queue-*')
           else
             # Copilot suite in full; one create-issue test for Claude and Codex.
             TESTS=('test-copilot-*' 'test-claude-create-issue' 'test-codex-create-issue')

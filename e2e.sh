@@ -541,6 +541,8 @@ is_sample_incompatible_test() {
         || "$test_name" == "test-copilot-upload-artifact" \
         || "$test_name" == "test-copilot-custom-job-artifacts" \
         || "$test_name" == "test-copilot-dispatch-work-queue" \
+        || "$test_name" == "test-copilot-work-queue-create-issue" \
+        || "$test_name" == "test-copilot-work-queue-blocked-by" \
         || "$test_name" == "test-copilot-dynamic-workflow" \
         || "$test_name" == "test-copilot-multi-checkout" \
         || "$test_name" == "test-copilot-repository-dispatch-bot" \
@@ -645,6 +647,8 @@ get_all_tests() {
     echo "test-copilot-upload-artifact"
     echo "test-copilot-custom-job-artifacts"
     echo "test-copilot-dispatch-work-queue"
+    echo "test-copilot-work-queue-create-issue"
+    echo "test-copilot-work-queue-blocked-by"
     echo "test-copilot-dynamic-workflow"
     echo "test-copilot-multi-checkout"
     echo "test-copilot-repository-dispatch-bot"
@@ -3326,6 +3330,116 @@ wait_for_pr_review_dismissed() {
     return 1
 }
 
+# --- work queue ---------------------------------------------------------------
+# Work-queue tests submit Work as the repository administrator with
+# `gh aw work-queue submit-work`, launch workers through the generated
+# `wq-<pool>.yml` dispatchers (pools are configured in .github/workflows/aw.json),
+# and assert on the ledger replayed by `gh aw work-queue replay`.
+
+work_queue_replay_json() {
+    $GH_AW_BIN work-queue replay --repo "$REPO_OWNER/$REPO_NAME" --json 2>> "$LOG_FILE"
+}
+
+# Prints the state of one Work, or nothing when the ledger has no such Work.
+work_queue_state() {
+    local work_id="$1"
+    work_queue_replay_json | jq -r --arg id "$work_id" '.projection.works[$id].state // empty'
+}
+
+# Prints the ID of the Work whose payload carries the sentinel.
+work_queue_find_work_by_sentinel() {
+    local sentinel="$1"
+    work_queue_replay_json \
+        | jq -r --arg s "$sentinel" '[.projection.works[] | select(.payload.sentinel == $s) | .work_id][0] // empty'
+}
+
+# Submits one Work item and prints its Work ID. Extra arguments are passed to
+# submit-work (for example `--blocked-by <work-id>`).
+submit_work_queue_item() {
+    local worker_profile="$1"
+    local pool="$2"
+    local priority="$3"
+    local payload="$4"
+    shift 4
+    local payload_file output rc
+    payload_file=$(mktemp)
+    printf '%s\n' "$payload" > "$payload_file"
+    output=$($GH_AW_BIN work-queue submit-work --repo "$REPO_OWNER/$REPO_NAME" \
+        --worker-profile "$worker_profile" --pool "$pool" --priority "$priority" \
+        --file "$payload_file" --json "$@" 2>> "$LOG_FILE")
+    rc=$?
+    rm -f "$payload_file"
+    printf '%s\n' "$output" >> "$LOG_FILE"
+    if [[ $rc -ne 0 ]] || ! jq -er '.work_id' <<< "$output"; then
+        error "Could not submit Work for '$worker_profile' to pool '$pool'" >&2
+        return 1
+    fi
+}
+
+# Cancels every available Work left in a pool by earlier runs, so a test's
+# dispatch decision only sees its own Work. Claimed leftovers are released by
+# agentics-maintenance once their runs end; the test pools' 12h deadline and
+# single attempt bound how long they linger.
+cancel_available_work_in_pool() {
+    local pool="$1"
+    local -a stale
+    mapfile -t stale < <(work_queue_replay_json \
+        | jq -r --arg p "$pool" '.projection.works[] | select(.pool == $p and .state == "available") | .work_id')
+    [[ ${#stale[@]} -eq 0 ]] && return 0
+    info "Cancelling ${#stale[@]} stale available Work item(s) in pool '$pool'"
+    local ids
+    ids=$(IFS=,; echo "${stale[*]}")
+    $GH_AW_BIN work-queue cancel-work --repo "$REPO_OWNER/$REPO_NAME" --work-id "$ids" &>> "$LOG_FILE" \
+        || warning "Could not cancel stale Work in pool '$pool'"
+}
+
+# Polls the ledger until the Work reaches the expected state; fails early when
+# it reaches a different terminal state.
+wait_for_work_queue_state() {
+    local work_id="$1"
+    local expected="$2"
+    local max_wait="${3:-300}"
+    local waited=0 state=""
+    while [[ $waited -lt $max_wait ]]; do
+        state=$(work_queue_state "$work_id")
+        if [[ "$state" == "$expected" ]]; then
+            success "Work ${work_id:0:12} reached state '$expected'"
+            return 0
+        fi
+        if [[ "$state" == "completed" || "$state" == "cancelled" ]]; then
+            error "Work ${work_id:0:12} reached terminal state '$state' (expected '$expected')"
+            return 1
+        fi
+        sleep "$OUTCOME_POLL_INTERVAL"
+        waited=$((waited + OUTCOME_POLL_INTERVAL))
+    done
+    error "Work ${work_id:0:12} is '${state:-missing}' after ${max_wait}s (expected '$expected')"
+    return 1
+}
+
+# Runs one tick of a generated pool dispatcher and waits for the worker run it
+# launches to succeed. Records the worker run in TEST_RUN_URLS.
+run_work_queue_pool_tick() {
+    local pool_dispatcher="$1"
+    local worker="$2"
+    local worker_file="${worker}.lock.yml"
+    local before_worker_run_id after_worker_run_id
+    before_worker_run_id=$(get_latest_run_id "$worker_file") || return 1
+    local -a run_args=(workflow run "$pool_dispatcher" --repo "$REPO_OWNER/$REPO_NAME")
+    [[ -n "$DISPATCH_REF" ]] && run_args+=(--ref "$DISPATCH_REF")
+    throttle_if_rate_limited
+    if ! gh "${run_args[@]}" &>> "$LOG_FILE"; then
+        error "Failed to run pool dispatcher '$pool_dispatcher'"
+        return 1
+    fi
+    if ! after_worker_run_id=$(wait_for_new_workflow_run_id "$worker_file" "$before_worker_run_id" 300); then
+        error "Pool dispatcher '$pool_dispatcher' did not launch '$worker'"
+        return 1
+    fi
+    TEST_RUN_URLS["$worker"]="https://github.com/$REPO_OWNER/$REPO_NAME/actions/runs/$after_worker_run_id"
+    wait_for_workflow "$worker" "$after_worker_run_id"
+}
+
 validate_dispatched_issue_created() {
     local sentinel="$1"
     local repo="${2:-}"
@@ -4031,18 +4145,28 @@ run_single_test() {
                 fi
             fi
             ;;
+        # Agent dispatcher: the dispatcher agent submits one Work to the
+        # e2e-dispatch pool and calls work_queue_dispatch_next; trusted steps
+        # publish both and launch phase-a-work-queue-worker, which must finish
+        # its Claim as completed.
         *"dispatch-work-queue")
             local worker_workflow="phase-a-work-queue-worker"
             local worker_file="${worker_workflow}.lock.yml"
+            local sentinel="wq-dispatch-$(date +%s)-$$-$RANDOM"
+            info "Generated work-queue sentinel: $sentinel"
             local before_worker_run_id
-            before_worker_run_id=$(get_latest_run_id "$worker_file")
-            if enable_workflow "$worker_workflow" \
-                && trigger_workflow_dispatch_and_await_completion "$workflow"; then
-                local after_worker_run_id
-                if after_worker_run_id=$(wait_for_new_workflow_run_id "$worker_file" "$before_worker_run_id") \
+            cancel_available_work_in_pool "e2e-dispatch"
+            if before_worker_run_id=$(get_latest_run_id "$worker_file") \
+                && enable_workflow "$worker_workflow" \
+                && trigger_workflow_with_inputs "$workflow" "sentinel=$sentinel"; then
+                local after_worker_run_id work_id
+                if after_worker_run_id=$(wait_for_new_workflow_run_id "$worker_file" "$before_worker_run_id" 300) \
                     && wait_for_workflow "$worker_workflow" "$after_worker_run_id"; then
                     TEST_RUN_URLS["$worker_workflow"]="https://github.com/$REPO_OWNER/$REPO_NAME/actions/runs/$after_worker_run_id"
-                    if validate_workflow_log_contains "$worker_workflow" "GH_AW_WORK_QUEUE_E2E"; then
+                    work_id=$(work_queue_find_work_by_sentinel "$sentinel")
+                    if [[ -z "$work_id" ]]; then
+                        error "The work queue has no Work carrying sentinel '$sentinel'"
+                    elif wait_for_work_queue_state "$work_id" "completed" 120; then
                         test_result="PASS"
                     fi
                 else
@@ -4050,6 +4174,62 @@ run_single_test() {
                 fi
             fi
             disable_workflow "$worker_workflow"
+            ;;
+        # Claim-scoped safe output: the operator submits Work, the generated
+        # wq-e2e-create-issue dispatcher launches this worker, and the worker's
+        # create-issue must be applied before the Claim completes.
+        *"work-queue-create-issue")
+            local pool="e2e-create-issue"
+            local pool_dispatcher="wq-${pool}.yml"
+            local sentinel="wq-issue-$(date +%s)-$$-$RANDOM"
+            info "Generated work-queue sentinel: $sentinel"
+            cancel_available_work_in_pool "$pool"
+            local work_id
+            if enable_workflow "$workflow" && enable_workflow "$pool_dispatcher" \
+                && work_id=$(submit_work_queue_item "$workflow" "$pool" 3 "{\"sentinel\":\"$sentinel\"}") \
+                && run_work_queue_pool_tick "$pool_dispatcher" "$workflow"; then
+                local waited=0 issue_found=false
+                while [[ $waited -lt 120 ]]; do
+                    if validate_dispatched_issue_created "$sentinel" "$target_repo"; then
+                        issue_found=true
+                        break
+                    fi
+                    sleep "$OUTCOME_POLL_INTERVAL"
+                    waited=$((waited + OUTCOME_POLL_INTERVAL))
+                done
+                if [[ "$issue_found" == true ]] && wait_for_work_queue_state "$work_id" "completed" 120; then
+                    test_result="PASS"
+                fi
+            fi
+            disable_workflow "$pool_dispatcher"
+            disable_workflow "$workflow"
+            ;;
+        # blocked_by ordering: in a concurrency-1 pool holding A (priority 5),
+        # B (priority 1, blocked by A) and C (priority 3), A takes B's place and
+        # must be claimed before C. The worker then completes A.
+        *"work-queue-blocked-by")
+            local pool="e2e-blocked-by"
+            local pool_dispatcher="wq-${pool}.yml"
+            local sentinel="wq-blocked-by-$(date +%s)-$$-$RANDOM"
+            info "Generated work-queue sentinel: $sentinel"
+            cancel_available_work_in_pool "$pool"
+            local work_a="" work_b="" work_c=""
+            if enable_workflow "$workflow" && enable_workflow "$pool_dispatcher" \
+                && work_a=$(submit_work_queue_item "$workflow" "$pool" 5 "{\"step\":\"A\",\"sentinel\":\"$sentinel\"}") \
+                && work_b=$(submit_work_queue_item "$workflow" "$pool" 1 "{\"step\":\"B\",\"sentinel\":\"$sentinel\"}" --blocked-by "$work_a") \
+                && work_c=$(submit_work_queue_item "$workflow" "$pool" 3 "{\"step\":\"C\",\"sentinel\":\"$sentinel\"}") \
+                && run_work_queue_pool_tick "$pool_dispatcher" "$workflow"; then
+                local state_c
+                state_c=$(work_queue_state "$work_c")
+                if [[ "$state_c" != "available" ]]; then
+                    error "Work C (priority 3) is '${state_c:-missing}'; the dispatcher must claim blocker A (B's turn, priority 1) first"
+                elif wait_for_work_queue_state "$work_a" "completed" 120; then
+                    test_result="PASS"
+                fi
+            fi
+            disable_workflow "$pool_dispatcher"
+            disable_workflow "$workflow"
+            cancel_available_work_in_pool "$pool"
             ;;
         *"repository-dispatch-bot")
             local sender_file="phase-a-repository-dispatch-sender.yml"

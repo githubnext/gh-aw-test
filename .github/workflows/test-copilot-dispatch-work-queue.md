@@ -1,6 +1,11 @@
 ---
 on:
   workflow_dispatch:
+    inputs:
+      sentinel:
+        description: "Sentinel value carried in the submitted Work payload"
+        required: true
+        type: string
 permissions:
   contents: read
   copilot-requests: write
@@ -17,4 +22,11 @@ safe-outputs:
 timeout-minutes: 5
 ---
 
-Submit one work item containing the marker `GH_AW_WORK_QUEUE_E2E`, assign it, and dispatch `phase-a-work-queue-worker` to process it.
+Make exactly two work-queue tool calls, in this order, then stop.
+
+1. Call `work_queue_submit` with:
+   `{"nodes":[{"pool":"e2e-dispatch","worker_profile":"phase-a-work-queue-worker","priority":3,"payload":{"marker":"GH_AW_WORK_QUEUE_E2E","sentinel":"${{ github.event.inputs.sentinel }}"}}]}`
+2. Call `work_queue_dispatch_next` with:
+   `{"pool":"e2e-dispatch","max_claims":1,"max_dispatches":1}`
+
+Do not call `dispatch_workflow` directly and do not submit any other Work.
