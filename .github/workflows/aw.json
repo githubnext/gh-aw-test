@@ -1,0 +1,9 @@
+{
+  "work_queue": {
+    "pools": {
+      "e2e-dispatch": { "concurrency": 1, "retry": { "max_attempts": 1 }, "frequency": "daily", "deadline": "12h" },
+      "e2e-create-issue": { "concurrency": 1, "retry": { "max_attempts": 1 }, "frequency": "daily", "deadline": "12h" },
+      "e2e-blocked-by": { "concurrency": 1, "retry": { "max_attempts": 1 }, "frequency": "daily", "deadline": "12h" }
+    }
+  }
+}
