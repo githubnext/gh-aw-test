@@ -14,7 +14,7 @@ engine:
   id: copilot
 
 safe-outputs:
-  missing-tool:
+  report-missing-tool:
     samples:
       - tool: "hypothetical-unavailable-tool"
         reason: "The tool is intentionally unavailable for this E2E test."

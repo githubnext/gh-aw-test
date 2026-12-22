@@ -14,7 +14,7 @@ engine:
   id: copilot
 
 safe-outputs:
-  missing-data:
+  report-missing-data:
     samples:
       - reason: "The E2E fixture intentionally omits required data."
         data_type: "e2e-fixture"

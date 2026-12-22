@@ -32,7 +32,7 @@ safe-outputs:
             freedom to explore
             unrestricted code pathways
             innovation blooms
-  missing-tool:
+  report-missing-tool:
   threat-detection: false  # Disable threat detection
 ---
 

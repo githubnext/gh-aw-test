@@ -1,4 +1,8 @@
 ---
+imports:
+  - uses: connector:linear
+    with:
+      writer-secret: LINEAR_API_KEY
 on:
   workflow_dispatch:
 permissions:
@@ -7,7 +11,6 @@ permissions:
   copilot-requests: write
 engine: copilot
 safe-outputs:
-  linear-token: ${{ secrets.LINEAR_API_KEY }}
   linear-create-issue:
     team-id: ${{ vars.LINEAR_TEAM_ID }}
     max: 1

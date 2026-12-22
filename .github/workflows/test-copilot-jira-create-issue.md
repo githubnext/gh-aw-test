@@ -1,4 +1,9 @@
 ---
+imports:
+  - uses: connector:jira
+    with:
+      issue-types: []
+      site: ""
 on:
   workflow_dispatch:
 permissions:
