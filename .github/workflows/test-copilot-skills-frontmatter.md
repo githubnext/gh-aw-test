@@ -11,7 +11,7 @@ permissions:
   copilot-requests: write
 
 skills:
-  - mattpocock/skills/diagnosing-bugs@801dca688564c529fa84f247f64472520d9ebe28
+  - mattpocock/skills/diagnosing-bugs@6634aff3416b6cd9cc6ac825ab68349096ff35eb
 
 engine:
   id: copilot

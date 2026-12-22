@@ -7,8 +7,7 @@ permissions:
   copilot-requests: write
 engine: copilot
 tools:
-  playwright:
-    mode: cli
+  playwright: {}
 safe-outputs:
   create-issue:
     samples:
