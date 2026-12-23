@@ -1,0 +1,27 @@
+# gh-aw-metadata: {"compilation_mode":"split","split_role":"caller","split_format_version":1,"split_signature":"sha256:376805323e4cdc616dcc63208438b4bd752719ebe693ec03e78071d392dc3ec0","source":"github/gh-aw/.github/workflows/split-agentic-workflow-health.lock.yml@0aaf62776ebe0404bb436e5cf927877238182033","split_callee":{"repository":"github/gh-aw","path":".github/workflows/split-agentic-workflow-health.lock.yml","ref":"0aaf62776ebe0404bb436e5cf927877238182033"},"split_events":["schedule"],"schema_version":"v4","compiler_version":"v1.5.5-3-g0aaf62776eb"}
+on:
+  schedule:
+    - cron: 11 5 * * *
+run-name: Daily Agentic Workflow Health
+permissions: {}
+name: Daily Agentic Workflow Health
+concurrency:
+  group: gh-aw-${{ github.workflow }}
+  queue: max
+jobs:
+  agentic:
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      copilot-requests: write
+      id-token: write
+    secrets:
+      GH_AW_DEFAULT_OTLP_ENDPOINT: ${{ secrets.GH_AW_DEFAULT_OTLP_ENDPOINT }}
+      GH_AW_DEFAULT_OTLP_HEADERS: ${{ secrets.GH_AW_DEFAULT_OTLP_HEADERS }}
+      GH_AW_GITHUB_MCP_SERVER_TOKEN: ${{ secrets.GH_AW_GITHUB_MCP_SERVER_TOKEN }}
+      GH_AW_GITHUB_TOKEN: ${{ secrets.GH_AW_GITHUB_TOKEN }}
+    uses: github/gh-aw/.github/workflows/split-agentic-workflow-health.lock.yml@0aaf62776ebe0404bb436e5cf927877238182033
+    with:
+      split_format_version: "1"
+      split_signature: sha256:376805323e4cdc616dcc63208438b4bd752719ebe693ec03e78071d392dc3ec0
